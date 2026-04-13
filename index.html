@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>English Basics Hub | Học tiếng Anh cơ bản</title>
+  <!-- Google Fonts & simple reset for clean look -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(145deg, #f5f7fc 0%, #eef2f8 100%);
+      color: #1a2c3e;
+      line-height: 1.5;
+      padding: 2rem 1.5rem;
+    }
+
+    /* main container */
+    .app-container {
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    /* header section */
+    .hero {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #1e4b6e, #2c7da0);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+    }
+
+    .hero .tagline {
+      font-size: 1.1rem;
+      color: #4a627a;
+      margin-top: 0.5rem;
+      font-weight: 500;
+      border-bottom: 2px solid #cbdde9;
+      display: inline-block;
+      padding-bottom: 6px;
+    }
+
+    /* dashboard grid: vocabulary + quiz section */
+    .dashboard {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    /* common card style */
+    .card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(0px);
+      border-radius: 2rem;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.02);
+      padding: 1.6rem 1.8rem;
+      transition: transform 0.2s ease, box-shadow 0.2s;
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 25px 40px -14px rgba(0, 32, 64, 0.15);
+    }
+
+    .card h2 {
+      font-size: 1.7rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-left: 5px solid #2c7da0;
+      padding-left: 1rem;
+    }
+
+    /* vocabulary grid */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .vocab-item {
+      background: #f8fafd;
+      border-radius: 1.2rem;
+      padding: 0.9rem 1rem;
+      transition: all 0.2s;
+      border: 1px solid #e2edf2;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+    }
+
+    .vocab-item:hover {
+      background: #ffffff;
+      border-color: #b9d9e8;
+      transform: scale(0.98);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    }
+
+    .vocab-word {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #1f5068;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .speaker-icon {
+      font-size: 1rem;
+      background: #eef3f7;
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: 0.1s;
+    }
+
+    .speaker-icon:hover {
+      background: #d4e3ec;
+      transform: scale(1.05);
+    }
+
+    .vocab-meaning {
+      font-size: 0.85rem;
+      color: #5f7f9a;
+      margin-top: 0.3rem;
+      font-weight: 500;
+    }
+
+    /* quiz area */
+    .quiz-area {
+      background: #ffffffea;
+      border-radius: 1.6rem;
+      padding: 0.2rem 0;
+    }
+
+    .quiz-question {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin: 0.8rem 0 1rem;
+      color: #1f3b4a;
+      background: #eef3fc;
+      padding: 1rem;
+      border-radius: 1.2rem;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin: 1.5rem 0;
+    }
+
+    .option-btn {
+      background: #f1f6fa;
+      border: 1px solid #cfdfe9;
+      padding: 0.9rem 1rem;
+      border-radius: 1.2rem;
+      font-size: 1rem;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #1e3a4d;
+    }
+
+    .option-btn:hover {
+      background: #e3edf5;
+      border-color: #9bbfd2;
+      transform: translateX(5px);
+    }
+
+    .correct-feedback {
+      background: #c8f0e1;
+      color: #0c5e3a;
+      padding: 0.7rem 1rem;
+      border-radius: 1.2rem;
+      font-weight: 500;
+      margin: 0.5rem 0;
+    }
+
+    .wrong-feedback {
+      background: #ffe1de;
+      color: #b13e3e;
+      padding: 0.7rem 1rem;
+      border-radius: 1.2rem;
+      font-weight: 500;
+    }
+
+    .next-btn, .reset-quiz {
+      background: #2c7da0;
+      border: none;
+      color: white;
+      font-weight: 600;
+      padding: 0.7rem 1.2rem;
+      border-radius: 2rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-right: 0.8rem;
+      margin-top: 0.5rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .next-btn:hover, .reset-quiz:hover {
+      background: #1f5e7e;
+      transform: translateY(-1px);
+    }
+
+    .score-area {
+      font-weight: 600;
+      background: #eef2f8;
+      display: inline-block;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+    }
+
+    /* grammar section */
+    .grammar-section {
+      background: white;
+      border-radius: 2rem;
+      padding: 1.6rem 1.8rem;
+      margin-top: 1.2rem;
+      box-shadow: 0 12px 28px -12px rgba(0,0,0,0.08);
+    }
+
+    .grammar-section h2 {
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grammar-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.3rem;
+      justify-content: space-between;
+    }
+
+    .grammar-card {
+      flex: 1;
+      min-width: 200px;
+      background: #fafeff;
+      border-radius: 1.4rem;
+      padding: 1rem 1.2rem;
+      border-left: 5px solid #6ab0c6;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.02);
+      transition: all 0.2s;
+    }
+
+    .grammar-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #235b74;
+    }
+
+    .grammar-card p {
+      color: #345f78;
+      margin-top: 0.6rem;
+      font-size: 0.95rem;
+    }
+
+    .example {
+      font-style: italic;
+      background: #eef3f9;
+      padding: 0.3rem 0.6rem;
+      border-radius: 12px;
+      display: inline-block;
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      font-size: 0.8rem;
+      color: #6b8eaa;
+      border-top: 1px solid #cbdde6;
+      padding-top: 1.5rem;
+    }
+
+    @media (max-width: 780px) {
+      body { padding: 1.2rem; }
+      .dashboard { grid-template-columns: 1fr; gap: 1.5rem; }
+      .hero h1 { font-size: 1.9rem; }
+      .card h2 { font-size: 1.4rem; }
+    }
+
+    button {
+      background: none;
+      border: none;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+<div class="app-container">
+  <div class="hero">
+    <h1>📘 English Basics Hub</h1>
+    <div class="tagline">Học tiếng Anh cơ bản — từ vựng & ngữ pháp mỗi ngày</div>
+  </div>
+
+  <div class="dashboard">
+    <!-- Vocabulary section -->
+    <div class="card">
+      <h2>📖 Từ vựng cơ bản</h2>
+      <div class="vocab-grid" id="vocabGrid"></div>
+      <p style="font-size:0.75rem; margin-top: 1rem; color:#5b7f99;">✨ Nhấn vào từ để nghe phát âm (Web Speech API)</p>
+    </div>
+
+    <!-- Interactive Quiz -->
+    <div class="card">
+      <h2>🧠 Kiểm tra nhanh</h2>
+      <div class="quiz-area" id="quizContainer">
+        <!-- dynamic quiz content injected -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Grammar tips -->
+  <div class="grammar-section">
+    <h2>📚 Mẹo ngữ pháp — thì Hiện tại đơn & Động từ to be</h2>
+    <div class="grammar-cards">
+      <div class="grammar-card">
+        <h3>📌 Present Simple</h3>
+        <p>Diễn tả thói quen, sự thật hiển nhiên.</p>
+        <div class="example">✔ I eat breakfast at 7 AM.</div>
+        <div class="example">✔ She works in a hospital.</div>
+      </div>
+      <div class="grammar-card">
+        <h3>🔹 To be (am/is/are)</h3>
+        <p>Chủ ngữ + am/is/are + danh từ/tính từ.</p>
+        <div class="example">✔ I am a student.</div>
+        <div class="example">✔ They are happy.</div>
+      </div>
+      <div class="grammar-card">
+        <h3>🎯 Question Form</h3>
+        <p>Do/Does + S + V? / Am/Is/Are + S + ...?</p>
+        <div class="example">✔ Do you like coffee?</div>
+        <div class="example">✔ Is she your sister?</div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    🌟 Học mỗi ngày — Luyện từ vựng & làm quiz để ghi nhớ nhanh hơn. <br> 🔊 Phát âm bằng giọng đọc chuẩn (Web Speech)
+  </footer>
+</div>
+
+<script>
+  // ------------------- VOCABULARY DATA (English - Vietnamese basic) ------------------
+  const vocabList = [
+    { word: "Apple", meaning: "Quả táo", phoneticHint: "apple" },
+    { word: "Book", meaning: "Quyển sách", phoneticHint: "book" },
+    { word: "Car", meaning: "Xe hơi", phoneticHint: "car" },
+    { word: "Dog", meaning: "Con chó", phoneticHint: "dog" },
+    { word: "Happy", meaning: "Vui vẻ", phoneticHint: "happy" },
+    { word: "Big", meaning: "To lớn", phoneticHint: "big" },
+    { word: "School", meaning: "Trường học", phoneticHint: "school" },
+    { word: "Teacher", meaning: "Giáo viên", phoneticHint: "teacher" },
+    { word: "Run", meaning: "Chạy", phoneticHint: "run" },
+    { word: "Blue", meaning: "Màu xanh dương", phoneticHint: "blue" }
+  ];
+
+  // ---------- QUIZ DATA (based on vocabulary + basic grammar) ----------
+  const quizBank = [
+    { question: "Nghĩa của từ 'Apple' là gì?", options: ["Quả cam", "Quả táo", "Quả chuối", "Quả nho"], correct: 1 },
+    { question: "Từ nào dưới đây có nghĩa là 'xe hơi'?", options: ["Bus", "Train", "Car", "Bike"], correct: 2 },
+    { question: "Dịch câu: 'Cô ấy là một giáo viên' (She ___ a teacher).", options: ["am", "is", "are", "be"], correct: 1 },
+    { question: "Chọn từ trái nghĩa với 'small'?", options: ["Tiny", "Big", "Little", "Short"], correct: 1 },
+    { question: "Hoàn thành câu: I ___ happy today.", options: ["am", "is", "are", "be"], correct: 0 },
+    { question: "'Dog' có nghĩa là gì?", options: ["Mèo", "Chó", "Chuột", "Voi"], correct: 1 },
+    { question: "Câu nào đúng thì hiện tại đơn?", options: ["She go to school.", "She goes to school.", "She going to school.", "She gone to school."], correct: 1 },
+    { question: "Từ 'blue' chỉ màu gì?", options: ["Đỏ", "Vàng", "Xanh dương", "Xanh lá"], correct: 2 }
+  ];
+
+  // Current quiz state
+  let currentQuizIndex = 0;
+  let quizScore = 0;
+  let quizAnswered = false;
+  let selectedOptionIdx = null;
+
+  // Helper: Speech function (Web Speech API)
+  function speakText(text) {
+    if (!window.speechSynthesis) {
+      alert("Trình duyệt của bạn không hỗ trợ phát âm.");
+      return;
+    }
+    // Cancel any ongoing speech to avoid overlapping
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'en-US';
+    utterance.rate = 0.9;
+    utterance.pitch = 1.0;
+    window.speechSynthesis.speak(utterance);
+  }
+
+  // Render vocabulary grid with speaker icons
+  function renderVocabulary() {
+    const container = document.getElementById('vocabGrid');
+    if (!container) return;
+    container.innerHTML = '';
+    vocabList.forEach(vocab => {
+      const vocabDiv = document.createElement('div');
+      vocabDiv.className = 'vocab-item';
+      // Click on whole card also triggers pronunciation
+      vocabDiv.addEventListener('click', (e) => {
+        // avoid double trigger if click on speaker icon (but fine)
+        speakText(vocab.word);
+      });
+      const wordSpan = document.createElement('div');
+      wordSpan.className = 'vocab-word';
+      wordSpan.innerHTML = `${vocab.word} <span class="speaker-icon" aria-label="Phát âm">🔊</span>`;
+      const meaningSpan = document.createElement('div');
+      meaningSpan.className = 'vocab-meaning';
+      meaningSpan.innerText = vocab.meaning;
+      vocabDiv.appendChild(wordSpan);
+      vocabDiv.appendChild(meaningSpan);
+      // attach separate event for speaker to stop propagation and speak
+      const speakerBtn = wordSpan.querySelector('.speaker-icon');
+      speakerBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        speakText(vocab.word);
+      });
+      container.appendChild(vocabDiv);
+    });
+  }
+
+  // Render current quiz question
+  function renderQuiz() {
+    const quizContainer = document.getElementById('quizContainer');
+    if (!quizContainer) return;
+    const quizData = quizBank[currentQuizIndex];
+    if (!quizData) return;
+
+    const scoreHtml = `<div class="score-area" style="margin-bottom: 12px;">🎯 Điểm: ${quizScore} / ${quizBank.length}</div>`;
+    const questionHtml = `<div class="quiz-question">📌 ${quizData.question}</div>`;
+    let optionsHtml = `<div class="options" id="quizOptions">`;
+    quizData.options.forEach((opt, idx) => {
+      let additionalClass = '';
+      let disabledAttr = '';
+      if (quizAnswered) {
+        disabledAttr = 'disabled';
+        // highlight correct or wrong styling via class
+        if (idx === quizData.correct) {
+          additionalClass = 'correct-opt-highlight';
+        }
+        if (selectedOptionIdx === idx && idx !== quizData.correct) {
+          additionalClass = 'wrong-opt-highlight';
+        }
+      }
+      optionsHtml += `<button class="option-btn ${additionalClass}" data-opt-index="${idx}" ${disabledAttr}>${String.fromCharCode(65+idx)}. ${opt}</button>`;
+    });
+    optionsHtml += `</div>`;
+    
+    let feedbackHtml = '';
+    if (quizAnswered) {
+      const isCorrect = (selectedOptionIdx === quizData.correct);
+      if (isCorrect) {
+        feedbackHtml = `<div class="correct-feedback">✅ Chính xác! +1 điểm.</div>`;
+      } else {
+        const correctAnswerText = quizData.options[quizData.correct];
+        feedbackHtml = `<div class="wrong-feedback">❌ Sai rồi! Đáp án đúng: "${correctAnswerText}". Hãy nhớ nhé!</div>`;
+      }
+    }
+
+    let actionButtons = `<div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+                          <button id="nextQuizBtn" class="next-btn" ${!quizAnswered ? 'disabled' : ''}>➡ Câu tiếp theo</button>
+                          <button id="resetQuizBtn" class="reset-quiz">🔄 Làm lại quiz</button>
+                        </div>`;
+
+    const fullHtml = scoreHtml + questionHtml + optionsHtml + feedbackHtml + actionButtons;
+    quizContainer.innerHTML = fullHtml;
+
+    // attach event listeners to option buttons
+    const optionBtns = document.querySelectorAll('.option-btn');
+    optionBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        if (quizAnswered) return;
+        const optIndex = parseInt(btn.getAttribute('data-opt-index'));
+        handleAnswer(optIndex);
+      });
+    });
+
+    const nextBtn = document.getElementById('nextQuizBtn');
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        if (!quizAnswered) return;
+        moveToNextQuestion();
+      });
+    }
+    const resetBtn = document.getElementById('resetQuizBtn');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        resetFullQuiz();
+      });
+    }
+
+    // Add dynamic style for correct/wrong highlight if needed
+    const style = document.createElement('style');
+    if (!document.querySelector('#quizDynamicStyle')) {
+      style.id = 'quizDynamicStyle';
+      style.textContent = `
+        .correct-opt-highlight { background: #c1e6cf !important; border-color: #2c7a47 !important; color: #145c32; }
+        .wrong-opt-highlight { background: #fadbd8 !important; border-color: #c7362b !important; text-decoration: line-through; }
+        .option-btn:disabled { opacity: 0.8; cursor: default; transform: none; }
+      `;
+      document.head.appendChild(style);
+    }
+  }
+
+  function handleAnswer(selectedIdx) {
+    if (quizAnswered) return;
+    const currentQ = quizBank[currentQuizIndex];
+    const isCorrect = (selectedIdx === currentQ.correct);
+    if (isCorrect) {
+      quizScore++;
+    }
+    quizAnswered = true;
+    selectedOptionIdx = selectedIdx;
+    renderQuiz();  // re-render with feedback and disabled options
+  }
+
+  function moveToNextQuestion() {
+    if (!quizAnswered) return;
+    if (currentQuizIndex + 1 < quizBank.length) {
+      currentQuizIndex++;
+      quizAnswered = false;
+      selectedOptionIdx = null;
+      renderQuiz();
+    } else {
+      // End of quiz: show final message with restart option
+      const quizContainer = document.getElementById('quizContainer');
+      if (quizContainer) {
+        const finalMessage = `
+          <div class="score-area" style="margin-bottom: 16px;">🏆 Kết thúc! Điểm số cuối: ${quizScore} / ${quizBank.length}</div>
+          <div style="background:#e9f3fa; border-radius: 1.2rem; padding: 1rem; text-align: center;">
+            🎉 ${quizScore === quizBank.length ? 'Hoàn hảo! Bạn đã nắm vững kiến thức cơ bản.' : 'Tốt lắm! Hãy học lại từ vựng và thử lại.'}
+          </div>
+          <button id="restartQuizFinalBtn" class="reset-quiz" style="margin-top: 1rem;">🔄 Làm lại quiz từ đầu</button>
+        `;
+        quizContainer.innerHTML = finalMessage;
+        const restartBtn = document.getElementById('restartQuizFinalBtn');
+        if (restartBtn) {
+          restartBtn.addEventListener('click', () => {
+            resetFullQuiz();
+          });
+        }
+      }
+    }
+  }
+
+  function resetFullQuiz() {
+    currentQuizIndex = 0;
+    quizScore = 0;
+    quizAnswered = false;
+    selectedOptionIdx = null;
+    renderQuiz();
+  }
+
+  // optional: speak tip on grammar click (extra interactive)
+  function attachGrammarSpeakers() {
+    // just for fun - not mandatory but nice: when click on grammar card example, read out example
+    const examples = document.querySelectorAll('.example');
+    examples.forEach(el => {
+      el.style.cursor = 'pointer';
+      el.addEventListener('click', (e) => {
+        let textToSpeak = el.innerText.replace(/[✔]/g, '').trim();
+        if (textToSpeak) speakText(textToSpeak);
+      });
+      el.title = "Nhấn để nghe đọc câu ví dụ";
+    });
+  }
+
+  // initialize everything
+  function init() {
+    renderVocabulary();
+    renderQuiz();
+    attachGrammarSpeakers();
+    // Add small event to any future dynamic content? Already covered.
+    // also add a global instruction for any new quiz reset
+  }
+
+  init();
+</script>
+</body>
+</html>
